@@ -1,0 +1,58 @@
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>@ViewData["Title"] - IaHelp</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="~/css/iahelp.css" />
+</head>
+<body>
+  <div class="ia-layout">
+    <aside class="ia-sidebar">
+      <div class="brand">
+        <div class="logo"><img src="~/img/logo-small.png" alt="IaHelp" style="width:28px" /></div>
+        <div class="title">IAHELP</div>
+      </div>
+      <nav style="margin-top:18px">
+        <a class="nav-item @(ViewContext.RouteData.Values["controller"]?.ToString()=="Tickets" ? "active" : "")" href="@Url.Action("Index","Tickets")">Meus chamados</a>
+        <a class="nav-item @(ViewContext.RouteData.Values["action"]?.ToString()=="Create" ? "active" : "")" href="@Url.Action("Create","Tickets")">Abrir novo chamado</a>
+        <a class="nav-item @(ViewContext.RouteData.Values["controller"]?.ToString()=="Faq" ? "active" : "")" href="@Url.Action("Index","Faq")">Ajuda</a>
+      </nav>
+    </aside>
+
+    <main class="ia-main">
+      <header class="topbar">
+        <div class="brand">
+          <div class="logo"><img src="~/img/logo.png" style="width:34px" alt="IaHelp" /></div>
+          <div class="title">IaHelp</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:14px">
+          @if(SignInManager.IsSignedIn(User)){
+            var user = await UserManager.GetUserAsync(User);
+            <div class="small">@user.FullName</div>
+            <form asp-controller="Account" asp-action="Logout" method="post" style="display:inline">
+              <button type="submit" class="btn-ghost small">Sair</button>
+            </form>
+          } else {
+            <a class="small" href="@Url.Action("Login","Account")">Entrar</a>
+          }
+        </div>
+      </header>
+
+      <section style="margin-top:20px">
+        @RenderBody()
+      </section>
+
+      <footer style="margin-top:24px;color:var(--subtext);font-size:13px;text-align:center">
+        © @DateTime.Now.Year IaHelp
+      </footer>
+    </main>
+  </div>
+  @RenderSection("Scripts", required:false)
+</body>
+</html>

@@ -1,0 +1,30 @@
+@model IaHelp.Web.ViewModels.RegisterStep3ViewModel
+@{
+    ViewData["Title"] = "Cadastro - Passo 3";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div style="max-width:600px;margin:60px auto">
+    <div class="panel">
+        <h2 style="margin-bottom:20px">Cadastro — Passo 3 de 3</h2>
+        <form asp-action="RegisterStep3" method="post">
+            <div class="field">
+                <label>Senha</label>
+                <input asp-for="Password" type="password" class="input-pill" />
+                <span asp-validation-for="Password" class="small"></span>
+            </div>
+
+            <div class="field">
+                <label class="hint">
+                    <input asp-for="AcceptPrivacy" type="checkbox" />
+                    Eu concordo com a <a href="/privacy">Política de Privacidade</a>
+                </label>
+                <span asp-validation-for="AcceptPrivacy" class="small"></span>
+            </div>
+
+            <div style="text-align:center">
+                <button type="submit" class="btn-primary">Concluir Cadastro</button>
+            </div>
+        </form>
+    </div>
+</div>

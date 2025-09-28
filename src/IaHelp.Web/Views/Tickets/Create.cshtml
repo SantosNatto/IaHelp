@@ -1,0 +1,20 @@
+@model IaHelp.Web.ViewModels.TicketCreateViewModel
+@{ Layout="~/Views/Shared/_Layout.cshtml"; ViewData["Title"]="Abrir Chamado"; }
+
+<div style="max-width:920px;margin:auto">
+  <div class="panel">
+    <h2>Abrir novo chamado</h2>
+    <form asp-action="Create" method="post" enctype="multipart/form-data">
+      <div class="field"><label>Setor com problema</label><input asp-for="Sector" class="input-pill" /></div>
+      <div class="field"><label>Tipo de problema</label><select asp-for="CategoryId" class="select-pill">
+        @foreach(var c in (IEnumerable<IaHelp.Core.Entities.Category>)ViewBag.Categories) {
+           <option value="@c.Id">@c.Name</option>
+        }
+      </select></div>
+      <div class="field"><label>Prioridade</label><select asp-for="Priority" class="select-pill"><option value="1">Alta</option><option value="2">Média</option><option value="3">Baixa</option></select></div>
+      <div class="field"><label>Detalhes (máx 300)</label><textarea asp-for="Description" class="input-pill" rows="6" maxlength="300"></textarea></div>
+      <div class="field"><label>Anexo</label><input type="file" name="Attachment" /></div>
+      <div style="text-align:center"><button class="btn-primary" type="submit">Enviar</button></div>
+    </form>
+  </div>
+</div>

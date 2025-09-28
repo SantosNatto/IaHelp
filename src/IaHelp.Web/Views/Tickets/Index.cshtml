@@ -1,0 +1,21 @@
+@model IEnumerable<IaHelp.Core.Entities.Ticket>
+@{ Layout="~/Views/Shared/_Layout.cshtml"; ViewData["Title"]="Meus Chamados"; }
+
+<div class="panel">
+  <h2>Meus Chamados</h2>
+  <table style="width:100%;border-collapse:collapse">
+    <thead style="text-align:left">
+      <tr><th>Título</th><th>Prioridade</th><th>Status</th><th>Data</th></tr>
+    </thead>
+    <tbody>
+      @foreach(var t in Model){
+        <tr>
+          <td>@t.Title</td>
+          <td>@(t.Priority==1?"Alta": t.Priority==2?"Média":"Baixa")</td>
+          <td>@t.Status</td>
+          <td>@t.CreatedAt.ToString("g")</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

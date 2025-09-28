@@ -1,0 +1,28 @@
+@model IaHelp.Web.ViewModels.RegisterStep2ViewModel
+@{
+    ViewData["Title"] = "Cadastro - Passo 2";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div style="max-width:600px;margin:60px auto">
+    <div class="panel">
+        <h2 style="margin-bottom:20px">Cadastro — Passo 2 de 3</h2>
+        <form asp-action="RegisterStep2" method="post">
+            <div class="field">
+                <label>Cargo</label>
+                <input asp-for="Role" class="input-pill" />
+                <span asp-validation-for="Role" class="small"></span>
+            </div>
+
+            <div class="field">
+                <label>Departamento/Setor</label>
+                <input asp-for="Department" class="input-pill" />
+                <span asp-validation-for="Department" class="small"></span>
+            </div>
+
+            <div style="text-align:center">
+                <button type="submit" class="btn-primary">Continuar</button>
+            </div>
+        </form>
+    </div>
+</div>
